@@ -57,6 +57,7 @@
       }
 
       .flipbook-zoom {
+        flex: 0 0 auto;
         transition: transform 180ms ease;
       }
 
@@ -338,15 +339,35 @@
 
         function updatePageControls(pageIndex) {
           const currentPage = pageIndex + 1;
+          const lastVisiblePage =
+            pageFlip && pageFlip.getOrientation() === "landscape" && pageIndex > 0
+              ? pageIndex + 1
+              : pageIndex;
           pageInput.value = String(currentPage);
           previousButton.disabled = pageIndex <= 0;
-          nextButton.disabled = pageIndex >= totalPages - 1;
+          nextButton.disabled = lastVisiblePage >= totalPages - 1;
         }
 
         function setZoom(value) {
           currentZoom = Math.max(0.75, Math.min(1.5, value));
           zoomSurface.style.transform = `scale(${currentZoom})`;
           zoomLabel.textContent = `${Math.round(currentZoom * 100)}%`;
+        }
+
+        function getBookSize() {
+          const spread = window.innerWidth >= 768 && stage.clientWidth >= 640;
+          const availableWidth = (stage.clientWidth - 48) / (spread ? 2 : 1);
+          const width = Math.max(
+            240,
+            Math.min(440, availableWidth, Math.round((stage.clientHeight - 48) / 1.414))
+          );
+          return { width, height: Math.round(width * 1.414), spread };
+        }
+
+        function applyBookSize(size) {
+          zoomSurface.style.width = `${size.width * (size.spread ? 2 : 1)}px`;
+          zoomSurface.style.height = `${size.height}px`;
+          flipbookElement.style.height = `${size.height}px`;
         }
 
         async function renderPdf() {
@@ -400,15 +421,15 @@
               );
             }
 
-            const pageWidth = Math.min(440, Math.max(300, stage.clientWidth - 48));
-            const pageHeight = Math.round(pageWidth * 1.414);
+            const bookSize = getBookSize();
+            applyBookSize(bookSize);
             pageFlip = new St.PageFlip(flipbookElement, {
-              width: pageWidth,
-              height: pageHeight,
+              width: bookSize.width,
+              height: bookSize.height,
               size: "stretch",
-              minWidth: 260,
+              minWidth: 240,
               maxWidth: 440,
-              minHeight: 368,
+              minHeight: 340,
               maxHeight: 622,
               showCover: true,
               usePortrait: true,
@@ -420,9 +441,12 @@
               swipeDistance: 28,
             });
             pageFlip.loadFromHTML(flipbookElement.querySelectorAll(".page"));
-            pageFlip.on("flip", (event) => updatePageControls(event.data));
-            pageFlip.on("init", (event) => updatePageControls(event.data.page));
-            updatePageControls(0);
+            pageFlip.on("flip", () => updatePageControls(pageFlip.getCurrentPageIndex()));
+            pageFlip.on("init", () => {
+              pageFlip.turnToPage(0);
+              updatePageControls(pageFlip.getCurrentPageIndex());
+            });
+            updatePageControls(pageFlip.getCurrentPageIndex());
             setLoadingProgress(100, "Бन्यो");
             window.setTimeout(() => {
               loadingState.classList.add("hidden");
@@ -459,6 +483,29 @@
           }
         });
         document.getElementById("retryLoad").addEventListener("click", renderPdf);
+        async function downloadPdf(event) {
+          event.preventDefault();
+          try {
+            const response = await fetch(PDF_URL);
+            if (!response.ok) throw new Error(`PDF download failed (${response.status}).`);
+            const objectUrl = URL.createObjectURL(await response.blob());
+            const downloadLink = document.createElement("a");
+            downloadLink.href = objectUrl;
+            downloadLink.download = "dadeldhura-employee-notice.pdf";
+            document.body.append(downloadLink);
+            downloadLink.click();
+            downloadLink.remove();
+            window.setTimeout(() => URL.revokeObjectURL(objectUrl), 30000);
+          } catch (error) {
+            console.error("Unable to download the notice PDF:", error);
+            errorMessage.textContent =
+              error instanceof Error ? error.message : "PDF डाउनलोड गर्न सकिएन।";
+            errorState.classList.remove("hidden");
+            errorState.classList.add("flex");
+          }
+        }
+        document.getElementById("downloadPdf").addEventListener("click", downloadPdf);
+        document.getElementById("toolbarDownload").addEventListener("click", downloadPdf);
         pageInput.addEventListener("change", () => {
           if (!pageFlip || !totalPages) return;
           const requestedPage = Number.parseInt(pageInput.value, 10);
@@ -473,7 +520,9 @@
           if (event.key === "ArrowRight") pageFlip && pageFlip.flipNext();
         });
         window.addEventListener("resize", () => {
-          if (pageFlip) pageFlip.update();
+          if (!pageFlip) return;
+          applyBookSize(getBookSize());
+          pageFlip.update();
         });
 
         renderPdf();

@@ -4,23 +4,23 @@ A responsive, browser-based flipbook interface inspired by the employee appointm
 
 **Reference page:** https://dadeldhurahospital.gov.np/content/86/information-related-to-the-appointment-of-employees/
 
-> This repository documents the flipbook replica interface. Use only documents and images that you own or are authorized to publish. The actual notice PDF is not bundled; add your permitted source PDF to the project.
+> This standalone replica loads the publicly linked notice PDF from the reference page. Use documents and images only when you are authorized to publish them. The viewer expects the PDF URL configured in `index.html` to remain publicly accessible and allow cross-origin requests.
 
-## Overview
+## Implementation
 
-Build the notice viewer with:
+The flipbook is implemented in `index.html` with:
 
 - **HTML5** for the page structure.
-- **Tailwind CSS** for responsive layout and utility styling.
+- **Tailwind CSS** for responsive layout and utility styling (loaded from its CDN).
 - **Vanilla JavaScript** for controls and viewer behavior.
-- **StPageFlip (PageFlip)** for realistic page-turn animation.
-- **PDF.js** to render PDF pages to canvases before placing them in the flipbook.
+- **StPageFlip** for page-turn animation.
+- **PDF.js** to render the PDF pages before loading them into the flipbook.
 
 The reference page identifies the notice as **“सेवा करारमा कर्मचारी पदपूर्ती गर्ने समबन्धी सुचना”** (notice related to filling employee positions on a contract basis).
 
 ## Main features
 
-- Two-page spread on larger screens and a single-page view on small screens.
+- Desktop cover page followed by two-page spreads; portrait/mobile view stays single-page.
 - Realistic page-turn animation.
 - Previous / next page controls.
 - Page number and total-page indicator.
@@ -31,30 +31,10 @@ The reference page identifies the notice as **“सेवा करारमा
 - Loading and error states if the PDF is missing or cannot be rendered.
 - Responsive layout for desktop, tablet, and mobile.
 
-## Suggested project structure
-
-```text
-dadeldhura-hospital-flipbook/
-├── index.html
-├── README.md
-├── public/
-│   └── assets/
-│       └── notice.pdf       # Add your authorized PDF here
-└── src/
-    ├── css/
-    │   └── styles.css
-    └── js/
-        └── app.js
-```
-
-For a small standalone prototype, `index.html`, `styles.css`, and `app.js` can also be kept in the project root.
-
 ## Getting started
 
-1. Clone or download this repository.
-2. Add the PDF you are authorized to use as `public/assets/notice.pdf`.
-3. Update the PDF URL in the JavaScript configuration if you use a different filename or folder.
-4. Run the project through a local web server. Do not rely on opening `index.html` directly because PDF.js may be blocked from loading local files by browser security rules.
+1. Run the project through a local web server. Do not rely on opening `index.html` directly because PDF.js may be blocked from loading local files by browser security rules.
+2. To use a different document, update `PDF_URL` in the script and the matching PDF links in `index.html`. The replacement PDF must allow cross-origin requests for browser rendering and downloading.
 
 Example using the VS Code **Live Server** extension:
 
@@ -76,13 +56,13 @@ http://localhost:8000
 
 ## Dependencies
 
-Use CDN versions or install and bundle the libraries locally:
+The standalone page loads these dependencies from CDNs:
 
 - Tailwind CSS: https://tailwindcss.com/
 - StPageFlip: https://github.com/Nodlik/StPageFlip
 - PDF.js: https://mozilla.github.io/pdf.js/
 
-For production, pin dependency versions and preferably bundle assets locally rather than relying on unpinned CDN URLs.
+For production, pin dependencies and bundle assets locally rather than relying on CDN availability.
 
 ## Implementation notes
 
