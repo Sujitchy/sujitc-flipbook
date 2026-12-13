@@ -182,7 +182,7 @@
         <div class="flex items-center gap-2">
           <a
             id="openPdf"
-            href="https://giwmscdnone.gov.np/media/pdf_upload/em1_emp2_emp3_merged_u8txbcw.pdf"
+            href="./public/assets/pdf/README.pdf"
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-hospital-700 hover:text-hospital-700"
@@ -194,7 +194,7 @@
           </a>
           <a
             id="downloadPdf"
-            href="https://giwmscdnone.gov.np/media/pdf_upload/em1_emp2_emp3_merged_u8txbcw.pdf"
+            href="./public/assets/pdf/README.pdf"
             download
             class="inline-flex items-center gap-2 rounded-md bg-hospital-700 px-3 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-hospital-800"
           >
@@ -275,7 +275,7 @@
             <button id="fitView" type="button" class="viewer-action" aria-label="फिट दृश्य" title="फिट दृश्य">
               <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"></path></svg>
             </button>
-            <a id="toolbarDownload" class="viewer-action rounded-r-md" aria-label="PDF डाउनलोड" title="PDF डाउनलोड" href="https://giwmscdnone.gov.np/media/pdf_upload/em1_emp2_emp3_merged_u8txbcw.pdf" download>
+            <a id="toolbarDownload" class="viewer-action rounded-r-md" aria-label="PDF डाउनलोड" title="PDF डाउनलोड" href="./public/assets/pdf/README.pdf" download>
               <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"></path><path d="M4 17v3h16v-3"></path></svg>
             </a>
           </div>
@@ -308,7 +308,7 @@
     <script>
       (() => {
         const PDF_URL =
-          "https://giwmscdnone.gov.np/media/pdf_upload/em1_emp2_emp3_merged_u8txbcw.pdf";
+          "./public/assets/pdf/README.pdf";
         const flipbookElement = document.getElementById("flipbook");
         const stage = document.querySelector(".viewer-stage");
         const loadingState = document.getElementById("loadingState");
@@ -447,7 +447,7 @@
               updatePageControls(pageFlip.getCurrentPageIndex());
             });
             updatePageControls(pageFlip.getCurrentPageIndex());
-            setLoadingProgress(100, "Бन्यो");
+            setLoadingProgress(100, "सूचना तयार भयो");
             window.setTimeout(() => {
               loadingState.classList.add("hidden");
               loadingState.classList.remove("flex");

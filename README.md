@@ -4,7 +4,7 @@ A responsive, browser-based flipbook interface inspired by the employee appointm
 
 **Reference page:** https://dadeldhurahospital.gov.np/content/86/information-related-to-the-appointment-of-employees/
 
-> This standalone replica loads the publicly linked notice PDF from the reference page. Use documents and images only when you are authorized to publish them. The viewer expects the PDF URL configured in `index.html` to remain publicly accessible and allow cross-origin requests.
+The viewer currently uses the bundled PDF at `public/assets/pdf/README.pdf`. Keeping the document in the project makes the flipbook self-contained and avoids dependence on a third-party cross-origin PDF URL.
 
 ## Implementation
 
@@ -34,7 +34,8 @@ The reference page identifies the notice as **“सेवा करारमा
 ## Getting started
 
 1. Run the project through a local web server. Do not rely on opening `index.html` directly because PDF.js may be blocked from loading local files by browser security rules.
-2. To use a different document, update `PDF_URL` in the script and the matching PDF links in `index.html`. The replacement PDF must allow cross-origin requests for browser rendering and downloading.
+2. The PDF is configured once in the script and must match the links in `index.html`.
+3. To use a different document, replace `public/assets/pdf/README.pdf` or update `PDF_URL` and all PDF link `href` values to the new file path.
 
 Example using the VS Code **Live Server** extension:
 
@@ -94,7 +95,7 @@ Keep project-specific settings in one place, for example:
 
 ```js
 const FLIPBOOK_CONFIG = {
-  pdfUrl: "./public/assets/notice.pdf",
+  pdfUrl: "./public/assets/pdf/README.pdf",
   mobileBreakpoint: 768,
   minZoom: 0.75,
   maxZoom: 2,
@@ -117,7 +118,7 @@ Adjust the values to match the PDF and the desired viewer layout.
 ## Important limitations
 
 - The replica is a front-end viewer, not a copy of the hospital's backend or content-management system.
-- The original PDF is not included. Add the correct authorized PDF before expecting the viewer to display the notice.
+- The bundled `README.pdf` is used as the demo document. Replace it with the authorized notice PDF to show the intended content.
 - Exact visual matching depends on the source PDF, page dimensions, image quality, and final CSS tuning.
 - Do not hotlink private or restricted documents from the reference website. Host an authorized copy in your own project.
 
